@@ -1,0 +1,110 @@
+   <!doctype html>
+   <html>
+   <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1.0">
+   <title>注文ページ</title>
+   <link href="css/reset.css" rel="stylesheet">
+   <link href="css/style.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <body>
+
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+
+    .card {
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+      background: #fafafa;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    /* 数値入力の矢印を大きくする（Chrome/Safari 用） */
+    input[type="number"] {
+      padding: 6px;
+      width: 100px;
+      font-size: 1.2rem;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      height: 30px;        /* ↑↓ボタンの縦サイズ */
+      width: 30px;         /* ↑↓ボタンの横サイズ */
+      transform: scale(1.7); /* ボタンを拡大 */
+    }
+
+    /* 合計カードを強調 */
+    #totalCard {
+      background: #eefaff;
+      border-color: #2a9df4;
+    }
+
+    #result {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 10px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>注文ページ</h1>
+
+  <!-- ビスケット枠 -->
+  <div class="card">
+    <h2>ビスケット（100円）</h2>
+    <input type="number" id="biscuit" value="0" min="0">
+  </div>
+
+  <!-- チョコレート枠 -->
+  <div class="card">
+    <h2>チョコレート（300円）</h2>
+    <input type="number" id="choco" value="0" min="0">
+  </div>
+
+  <!-- 合計金額の枠 -->
+  <div class="card" id="totalCard">
+    <h2>注文合計</h2>
+    <div id="result">
+      ビスケット：0個<br>
+      チョコレート：0個<br>
+      合計金額：0円
+    </div>
+  </div>
+
+  <script>
+    const biscuitInput = document.getElementById("biscuit");
+    const chocoInput = document.getElementById("choco");
+    const result = document.getElementById("result");
+
+    function updateTotal() {
+      const biscuit = Number(biscuitInput.value) || 0;
+      const choco = Number(chocoInput.value) || 0;
+
+      const total = biscuit * 100 + choco * 300;
+
+      // 注文合計にそれぞれの個数も表示
+      result.innerHTML = `
+        ビスケット：${biscuit}個<br>
+        チョコレート：${choco}個<br>
+        <strong>合計金額：${total}円</strong>
+      `;
+    }
+
+    biscuitInput.addEventListener("input", updateTotal);
+    chocoInput.addEventListener("input", updateTotal);
+
+    updateTotal();
+  </script>
+
+</body>
+</html>

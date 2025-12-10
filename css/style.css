@@ -1,0 +1,6 @@
+   @charset "utf-8";
+
+    body { font-family: sans-serif; padding: 20px; }
+    label { display: block; margin-top: 10px; }
+    input { padding: 6px; width: 80px; }
+    #result { margin-top: 20px; font-size: 1.2rem; font-weight: bold; }
